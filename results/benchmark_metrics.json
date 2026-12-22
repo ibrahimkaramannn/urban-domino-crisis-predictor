@@ -1,0 +1,322 @@
+{
+  "dataset_summary": {
+    "total_faults": 2500,
+    "train_size": 2000,
+    "test_size": 500,
+    "sla_breach_rate_pct": 62.88,
+    "avg_resolution_hours": 21.11,
+    "total_districts": 20,
+    "total_crisis_baskets": 600
+  },
+  "preprocessing_report": {
+    "total_rows": 2500,
+    "missing_before": {
+      "weather": 61,
+      "infrastructure_age": 74,
+      "team_load_pct": 81,
+      "priority_level": 75,
+      "resolution_hours": 77
+    },
+    "missing_after": {},
+    "outliers_clipped": {
+      "infrastructure_age": 30,
+      "team_load_pct": 40,
+      "resolution_hours": 30
+    }
+  },
+  "classification_benchmark": [
+    {
+      "accuracy": 0.724,
+      "precision": 0.8385,
+      "recall": 0.6943,
+      "f1_score": 0.7596,
+      "roc_auc": 0.7836,
+      "train_time_sec": 0.3872,
+      "confusion_matrix": [
+        [
+          144,
+          42
+        ],
+        [
+          96,
+          218
+        ]
+      ],
+      "model": "ID3 (Sıfırdan)",
+      "family": "Sıfırdan Karar Ağacı",
+      "data_mode": "Ayrıklaştırılmış (Kategorik)"
+    },
+    {
+      "accuracy": 0.726,
+      "precision": 0.802,
+      "recall": 0.7484,
+      "f1_score": 0.7743,
+      "roc_auc": 0.7911,
+      "train_time_sec": 0.3172,
+      "confusion_matrix": [
+        [
+          128,
+          58
+        ],
+        [
+          79,
+          235
+        ]
+      ],
+      "model": "C4.5 (Sıfırdan)",
+      "family": "Sıfırdan Karar Ağacı",
+      "data_mode": "Karma (Sayısal + Kategorik)"
+    },
+    {
+      "accuracy": 0.752,
+      "precision": 0.8125,
+      "recall": 0.7866,
+      "f1_score": 0.7994,
+      "roc_auc": 0.8089,
+      "train_time_sec": 0.6224,
+      "confusion_matrix": [
+        [
+          129,
+          57
+        ],
+        [
+          67,
+          247
+        ]
+      ],
+      "model": "Twoing (Sıfırdan)",
+      "family": "Sıfırdan Karar Ağacı",
+      "data_mode": "Karma (İkili Bölünme)"
+    },
+    {
+      "accuracy": 0.758,
+      "precision": 0.8063,
+      "recall": 0.8089,
+      "f1_score": 0.8076,
+      "roc_auc": 0.8024,
+      "train_time_sec": 0.5125,
+      "confusion_matrix": [
+        [
+          125,
+          61
+        ],
+        [
+          60,
+          254
+        ]
+      ],
+      "model": "Gini / CART (Sıfırdan)",
+      "family": "Sıfırdan Karar Ağacı",
+      "data_mode": "Karma (İkili Bölünme)"
+    },
+    {
+      "accuracy": 0.73,
+      "precision": 0.7737,
+      "recall": 0.8057,
+      "f1_score": 0.7894,
+      "roc_auc": 0.8104,
+      "train_time_sec": 0.0001,
+      "confusion_matrix": [
+        [
+          112,
+          74
+        ],
+        [
+          61,
+          253
+        ]
+      ],
+      "model": "KNN (Sıfırdan, 1/d²)",
+      "family": "Sıfırdan Uzaklık Tabanlı",
+      "data_mode": "Min-Max Normalize"
+    },
+    {
+      "accuracy": 0.76,
+      "precision": 0.8415,
+      "recall": 0.7611,
+      "f1_score": 0.7993,
+      "roc_auc": 0.8624,
+      "train_time_sec": 0.8057,
+      "confusion_matrix": [
+        [
+          141,
+          45
+        ],
+        [
+          75,
+          239
+        ]
+      ],
+      "model": "Random Forest",
+      "family": "Topluluk (Ensemble)",
+      "data_mode": "Min-Max + One-Hot"
+    },
+    {
+      "accuracy": 0.786,
+      "precision": 0.8286,
+      "recall": 0.8312,
+      "f1_score": 0.8299,
+      "roc_auc": 0.8559,
+      "train_time_sec": 0.3948,
+      "confusion_matrix": [
+        [
+          132,
+          54
+        ],
+        [
+          53,
+          261
+        ]
+      ],
+      "model": "XGBoost",
+      "family": "Topluluk (Boosting)",
+      "data_mode": "Min-Max + One-Hot"
+    }
+  ],
+  "knn_uniform_reference": {
+    "accuracy": 0.764,
+    "precision": 0.7917,
+    "recall": 0.8471,
+    "f1_score": 0.8185,
+    "roc_auc": 0.8271,
+    "train_time_sec": 0.0001,
+    "confusion_matrix": [
+      [
+        116,
+        70
+      ],
+      [
+        48,
+        266
+      ]
+    ]
+  },
+  "kmeans_summary": {
+    "n_clusters": 4,
+    "n_districts": 20,
+    "n_iterations": 3,
+    "final_sse": 1.937407,
+    "train_time_sec": 0.0145,
+    "sse_history": [
+      {
+        "iteration": 1,
+        "sse": 2.09321
+      },
+      {
+        "iteration": 2,
+        "sse": 1.937407
+      },
+      {
+        "iteration": 3,
+        "sse": 1.937407
+      }
+    ],
+    "elbow_curve": [
+      {
+        "k": 2,
+        "sse": 3.159326,
+        "n_iter": 2
+      },
+      {
+        "k": 3,
+        "sse": 2.434703,
+        "n_iter": 3
+      },
+      {
+        "k": 4,
+        "sse": 1.937407,
+        "n_iter": 3
+      },
+      {
+        "k": 5,
+        "sse": 1.465011,
+        "n_iter": 2
+      },
+      {
+        "k": 6,
+        "sse": 1.344924,
+        "n_iter": 2
+      },
+      {
+        "k": 7,
+        "sse": 0.995416,
+        "n_iter": 3
+      }
+    ],
+    "features_used": [
+      "fault_count",
+      "avg_infra_age",
+      "avg_resolution_hours",
+      "sla_breach_rate",
+      "avg_team_load"
+    ]
+  },
+  "single_linkage_summary": {
+    "n_points": 180,
+    "default_n_clusters": 5,
+    "train_time_sec": 0.1058,
+    "cluster_sizes": {
+      "0": 132,
+      "1": 29,
+      "2": 9,
+      "3": 9,
+      "4": 1
+    }
+  },
+  "apriori_summary": {
+    "n_baskets": 600,
+    "n_frequent_itemsets": 100,
+    "n_rules": 280,
+    "train_time_sec": 0.0235,
+    "top_rules": [
+      {
+        "rule": "Bölgesel Tahliye + Eski Altyapı  -->  Doğalgaz Kaçağı",
+        "support": 0.0667,
+        "confidence": 1.0,
+        "lift": 13.3333
+      },
+      {
+        "rule": "Bölgesel Tahliye  -->  Doğalgaz Kaçağı + Eski Altyapı",
+        "support": 0.0667,
+        "confidence": 1.0,
+        "lift": 13.3333
+      },
+      {
+        "rule": "Bölgesel Tahliye  -->  Doğalgaz Kaçağı",
+        "support": 0.0667,
+        "confidence": 1.0,
+        "lift": 13.3333
+      },
+      {
+        "rule": "Bölgesel Tahliye + Trafik Sıkışıklığı  -->  Doğalgaz Kaçağı",
+        "support": 0.0583,
+        "confidence": 1.0,
+        "lift": 13.3333
+      },
+      {
+        "rule": "Bölgesel Tahliye + Eski Altyapı + Trafik Sıkışıklığı  -->  Doğalgaz Kaçağı",
+        "support": 0.0583,
+        "confidence": 1.0,
+        "lift": 13.3333
+      },
+      {
+        "rule": "Bölgesel Tahliye + Trafik Sıkışıklığı  -->  Doğalgaz Kaçağı + Eski Altyapı",
+        "support": 0.0583,
+        "confidence": 1.0,
+        "lift": 13.3333
+      },
+      {
+        "rule": "Doğalgaz Kaçağı + Eski Altyapı  -->  Bölgesel Tahliye",
+        "support": 0.0667,
+        "confidence": 0.8889,
+        "lift": 13.3333
+      },
+      {
+        "rule": "Doğalgaz Kaçağı  -->  Bölgesel Tahliye + Eski Altyapı",
+        "support": 0.0667,
+        "confidence": 0.8889,
+        "lift": 13.3333
+      }
+    ]
+  }
+}
